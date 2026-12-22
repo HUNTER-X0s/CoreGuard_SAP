@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="CoreGuard SAP End-to-End Architecture Flow">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#111E38"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="280" rx="16" fill="url(#archBg)" stroke="#334155" stroke-width="1"/>
+  <text x="36" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="700" fill="#E2E8F0" letter-spacing="0.4">LIVE EXECUTION PIPELINE &#x2014; WARM FASTMCP STDIO ARCHITECTURE</text>
+  <text x="1164" y="34" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#6EE7B7" text-anchor="end">&#x25CF; REAL JSON-RPC / STDIO + SSE</text>
+
+  <!-- Connectors -->
+  <line x1="224" y1="138" x2="274" y2="138" stroke="#3B82F6" stroke-width="2" stroke-opacity="0.55" marker-end="url(#arrow)"/>
+  <line x1="466" y1="138" x2="516" y2="138" stroke="#3B82F6" stroke-width="2" stroke-opacity="0.55" marker-end="url(#arrow)"/>
+  <line x1="712" y1="138" x2="762" y2="138" stroke="#3B82F6" stroke-width="2" stroke-opacity="0.55" marker-end="url(#arrow)"/>
+  <line x1="948" y1="138" x2="998" y2="138" stroke="#10B981" stroke-width="2" stroke-opacity="0.6" marker-end="url(#arrow)"/>
+
+  <!-- Animated Data Pulses -->
+  <circle r="4" cy="138" fill="#38BDF8" filter="url(#softGlow)">
+    <animate attributeName="cx" values="224;274" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4" cy="138" fill="#60A5FA" filter="url(#softGlow)">
+    <animate attributeName="cx" values="466;516" dur="1.4s" begin="0.3s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4" cy="138" fill="#818CF8" filter="url(#softGlow)">
+    <animate attributeName="cx" values="712;762" dur="1.4s" begin="0.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4" cy="138" fill="#34D399" filter="url(#softGlow)">
+    <animate attributeName="cx" values="948;998" dur="1.4s" begin="0.9s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Node 1: Next.js UI -->
+  <g transform="translate(36, 70)">
+    <rect width="188" height="136" rx="12" fill="#0F1E36" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <rect width="188" height="4" rx="2" fill="#38BDF8"/>
+    <text x="16" y="30" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#7DD3FC" font-weight="700">FRONTEND · :3002</text>
+    <text x="16" y="52" font-family="-apple-system, Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Next.js 14 UI</text>
+    <text x="16" y="74" font-family="-apple-system, Inter, sans-serif" font-size="11.5" fill="#94A3B8">Split / Tabbed Workbench</text>
+    <text x="16" y="92" font-family="-apple-system, Inter, sans-serif" font-size="11.5" fill="#94A3B8">Side-by-Side Diff Viewer</text>
+    <text x="16" y="110" font-family="-apple-system, Inter, sans-serif" font-size="11.5" fill="#94A3B8">Atomic SSE Updates</text>
+  </g>
+
+  <!-- Node 2: FastAPI -->
+  <g transform="translate(278, 70)">
+    <rect width="188" height="136" rx="12" fill="#0F1E36" stroke="#60A5FA" stroke-opacity="0.45"/>
+    <rect width="188" height="4" rx="2" fill="#0B63CE"/>
+    <text x="16" y="30" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#93C5FD" font-weight="700">API GATEWAY · :8002</text>
+    <text x="16" y="52" font-family="-apple-system, Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">FastAPI + SSE</text>
+    <text x="16" y="74" font-family="-apple-system, Inter, sans-serif" font-size="11.5" fill="#94A3B8">PBKDF2 Bearer Auth</text>
+    <text x="16" y="92" font-family="-apple-system, Inter, sans-serif" font-size="11.5" fill="#94A3B8">Confidence-Gated Loop</text>
+    <text x="16" y="110" font-family="-apple-system, Inter, sans-serif" font-size="11.5" fill="#94A3B8">Re-Scan Verification</text>
+  </g>
+
+  <!-- Node 3: Warm MCP Pool -->
+  <g transform="translate(520, 70)">
+    <rect width="192" height="136" rx="12" fill="#0F1E36" stroke="#818CF8" stroke-opacity="0.5"/>
+    <rect width="192" height="4" rx="2" fill="#6366F1"/>
+    <text x="16" y="30" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#C7D2FE" font-weight="700">WARM STDIO POOL</text>
+    <text x="16" y="52" font-family="-apple-system, Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">FastMCP Server</text>
+    <text x="16" y="74" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#CBD5E1">1. scan_legacy_abap_sql</text>
+    <text x="16" y="90" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#CBD5E1">2. triage_basis_logs</text>
+    <text x="16" y="106" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#CBD5E1">3. predict_risk_ml</text>
+    <text x="16" y="122" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#CBD5E1">4. search_rag  5. stage</text>
+  </g>
+
+  <!-- Node 4: Intelligence Engines -->
+  <g transform="translate(766, 70)">
+    <rect width="182" height="136" rx="12" fill="#0F1E36" stroke="#2DD4BF" stroke-opacity="0.45"/>
+    <rect width="182" height="4" rx="2" fill="#14B8A6"/>
+    <text x="16" y="30" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#99F6E4" font-weight="700">ANALYSIS CORE</text>
+    <text x="16" y="52" font-family="-apple-system, Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Engines &amp; ML</text>
+    <text x="16" y="74" font-family="-apple-system, Inter, sans-serif" font-size="11.5" fill="#94A3B8">34 Table Rules &#x00B7; 28 C1 APIs</text>
+    <text x="16" y="92" font-family="-apple-system, Inter, sans-serif" font-size="11.5" fill="#94A3B8">LightGBM 12-Feature ML</text>
+    <text x="16" y="110" font-family="-apple-system, Inter, sans-serif" font-size="11.5" fill="#94A3B8">ChromaDB SAP Notes</text>
+  </g>
+
+  <!-- Node 5: Governed SQLite Ledger -->
+  <g transform="translate(1002, 70)">
+    <rect width="162" height="136" rx="12" fill="#0B2220" stroke="#10B981" stroke-opacity="0.55"/>
+    <rect width="162" height="4" rx="2" fill="#10B981"/>
+    <text x="16" y="30" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#6EE7B7" font-weight="700">SIGN-OFF LEDGER</text>
+    <text x="16" y="52" font-family="-apple-system, Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">SHA-256 Chain</text>
+    <text x="16" y="74" font-family="-apple-system, Inter, sans-serif" font-size="11.5" fill="#A7F3D0">Human-Gated Token</text>
+    <text x="16" y="92" font-family="-apple-system, Inter, sans-serif" font-size="11.5" fill="#A7F3D0">SQLite WAL Mode</text>
+    <text x="16" y="110" font-family="-apple-system, Inter, sans-serif" font-size="11.5" fill="#A7F3D0">Tamper-Evident</text>
+  </g>
+
+  <!-- Footer bar -->
+  <g transform="translate(36, 228)" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#94A3B8">
+    <text x="0" y="16">Optional LLM Cascade: Groq (Llama 3.3 70B) &#x2192; Gemini 2.5 Flash &#x2192; Local Ollama (llama3) &#x2192; Verified SAP Clean Core Rule Set</text>
+    <text x="1128" y="16" text-anchor="end" fill="#60A5FA">Single-task anyio affinity</text>
+  </g>
+</svg>

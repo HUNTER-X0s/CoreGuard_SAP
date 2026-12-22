@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="CoreGuard SAP Latency Benchmark: Cold Subprocess vs Warm FastMCP Pool">
+  <defs>
+    <linearGradient id="benchBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#101C33"/>
+    </linearGradient>
+    <linearGradient id="warmBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="280" rx="16" fill="url(#benchBg)" stroke="#334155" stroke-width="1"/>
+
+  <text x="36" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="700" fill="#E2E8F0" letter-spacing="0.4">MEASURED END-TO-END LATENCY &#x2014; COLD STDIO VS. WARM FASTMCP POOL (LOWER IS BETTER)</text>
+  <g transform="translate(920, 22)" font-family="-apple-system, Inter, sans-serif" font-size="11">
+    <rect x="0" y="0" width="12" height="12" rx="3" fill="#475569"/>
+    <text x="18" y="10" fill="#94A3B8">Before (Cold)</text>
+    <rect x="112" y="0" width="12" height="12" rx="3" fill="#10B981"/>
+    <text x="130" y="10" fill="#6EE7B7">After (Warm)</text>
+  </g>
+
+  <!-- Row helper scale: max = 4621ms => 560px bar width -->
+  <g font-family="ui-monospace, Consolas, monospace" font-size="11.5">
+    <!-- Row 1: COEP + FAGLFLEXT + BSIS -->
+    <g transform="translate(36, 62)">
+      <text x="0" y="14" fill="#E2E8F0">COEP + FAGLFLEXT + BSIS</text>
+      <rect x="215" y="0" width="560" height="10" rx="5" fill="#475569"/>
+      <text x="786" y="10" fill="#94A3B8">4,621 ms</text>
+      <rect x="215" y="14" width="10" height="10" rx="5" fill="url(#warmBar)">
+        <animate attributeName="width" from="0" to="10" dur="0.7s" fill="freeze"/>
+      </rect>
+      <text x="234" y="24" fill="#34D399" font-weight="700">65 ms (71&#x00D7;)</text>
+    </g>
+
+    <!-- Row 2: VBAK + VBUP -->
+    <g transform="translate(36, 102)">
+      <text x="0" y="14" fill="#E2E8F0">VBAK write + VBUP</text>
+      <rect x="215" y="0" width="525" height="10" rx="5" fill="#475569"/>
+      <text x="751" y="10" fill="#94A3B8">4,336 ms</text>
+      <rect x="215" y="14" width="8" height="10" rx="4" fill="url(#warmBar)">
+        <animate attributeName="width" from="0" to="8" dur="0.7s" fill="freeze"/>
+      </rect>
+      <text x="232" y="24" fill="#34D399" font-weight="700">50 ms (87&#x00D7;)</text>
+    </g>
+
+    <!-- Row 3: LIKP + LIPS + VBRK -->
+    <g transform="translate(36, 142)">
+      <text x="0" y="14" fill="#E2E8F0">LIKP + LIPS + VBRK</text>
+      <rect x="215" y="0" width="499" height="10" rx="5" fill="#475569"/>
+      <text x="725" y="10" fill="#94A3B8">4,116 ms</text>
+      <rect x="215" y="14" width="6" height="10" rx="3" fill="url(#warmBar)">
+        <animate attributeName="width" from="0" to="6" dur="0.7s" fill="freeze"/>
+      </rect>
+      <text x="230" y="24" fill="#34D399" font-weight="700">34 ms (121&#x00D7;)</text>
+    </g>
+
+    <!-- Row 4: RFC_READ_TABLE + ALV -->
+    <g transform="translate(36, 182)">
+      <text x="0" y="14" fill="#E2E8F0">RFC_READ_TABLE + ALV</text>
+      <rect x="215" y="0" width="492" height="10" rx="5" fill="#475569"/>
+      <text x="718" y="10" fill="#94A3B8">4,057 ms</text>
+      <rect x="215" y="14" width="5" height="10" rx="2.5" fill="url(#warmBar)">
+        <animate attributeName="width" from="0" to="5" dur="0.7s" fill="freeze"/>
+      </rect>
+      <text x="229" y="24" fill="#34D399" font-weight="700">29 ms (140&#x00D7;)</text>
+    </g>
+
+    <!-- Row 5: Approve & Stage -->
+    <g transform="translate(36, 222)">
+      <text x="0" y="14" fill="#6EE7B7" font-weight="700">Approve &amp; Stage Gate</text>
+      <rect x="215" y="0" width="489" height="10" rx="5" fill="#475569"/>
+      <text x="715" y="10" fill="#94A3B8">4,035 ms</text>
+      <rect x="215" y="14" width="4" height="10" rx="2" fill="url(#warmBar)">
+        <animate attributeName="width" from="0" to="4" dur="0.7s" fill="freeze"/>
+      </rect>
+      <text x="228" y="24" fill="#34D399" font-weight="700">8 ms (504&#x00D7;)</text>
+    </g>
+  </g>
+
+  <!-- Right Highlight Box -->
+  <g transform="translate(918, 60)">
+    <rect width="246" height="186" rx="12" fill="#0F2039" stroke="#10B981" stroke-opacity="0.35"/>
+    <text x="20" y="28" font-family="-apple-system, Inter, sans-serif" font-size="11" font-weight="700" fill="#6EE7B7" letter-spacing="0.4">LIGHTGBM HOLDOUT METRICS</text>
+    <g font-family="ui-monospace, Consolas, monospace">
+      <text x="20" y="60" font-size="24" font-weight="700" fill="#FFFFFF">93.06%</text>
+      <text x="20" y="76" font-size="10.5" fill="#94A3B8">4-tier Risk Accuracy (n=360)</text>
+
+      <line x1="20" y1="90" x2="226" y2="90" stroke="#334155"/>
+
+      <text x="20" y="114" font-size="11.5" fill="#CBD5E1">ROC-AUC (OvR)</text>
+      <text x="226" y="114" font-size="11.5" fill="#34D399" font-weight="700" text-anchor="end">0.9944</text>
+
+      <text x="20" y="136" font-size="11.5" fill="#CBD5E1">Macro F1 (5-fold)</text>
+      <text x="226" y="136" font-size="11.5" fill="#34D399" font-weight="700" text-anchor="end">0.9318</text>
+
+      <text x="20" y="158" font-size="11.5" fill="#CBD5E1">Effort R&#x00B2; / MAE</text>
+      <text x="226" y="158" font-size="11.5" fill="#60A5FA" font-weight="700" text-anchor="end">0.996 / 1.58h</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+name: CoreGuard SAP DevSecOps CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend-qa-and-sec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Lint with Ruff
+        run: python -m ruff check backend mcp_server ml tests
+      - name: Static Type Check with Mypy
+        run: python -m mypy backend mcp_server ml
+      - name: Dependency Vulnerability Scan
+        run: python -m pip_audit -r requirements.txt
+      - name: Train & Validate ML Artifacts
+        run: python ml/train_models.py
+      - name: Run Full Pytest Suite
+        run: python -m pytest -v --tb=short
+
+  frontend-qa-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Frontend Dependencies
+        run: npm ci
+      - name: TypeScript Type Check
+        run: npm run typecheck
+      - name: Production Build Verification
+        run: npm run build

@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #f7f8fa;
+  color: #0f172a;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.login-grid {
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(11, 99, 206, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 82% 82%, rgba(180, 145, 98, 0.12) 0%, transparent 45%),
+    linear-gradient(to right, rgba(140, 120, 95, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 120, 95, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes fade-settle {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-settle {
+  animation: fade-settle 200ms ease-out;
+}
